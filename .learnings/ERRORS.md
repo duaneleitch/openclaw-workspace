@@ -530,3 +530,31 @@ Used direct memory recall for the promotion review. Retry reflection after the c
 ### Metadata
 - Reproducible: observed once
 - Related Files: .learnings/ERRORS.md
+
+## [ERR-20261105-001] agent_knowledge_reflect
+
+**Logged**: 2026-11-05T03:00:00Z
+**Priority**: medium
+**Status**: pending
+**Area**: infra
+
+### Summary
+Long-term memory reflection could not run because the memory service returned a connection error.
+
+### Error
+```
+agent_knowledge_reflect failed: {"detail":"Connection error."}
+```
+
+### Context
+- Scheduled memory promotion run attempted a deliberate synthesis of recent short-term memory.
+- The tool dispatch began, then failed at the bridge.
+
+### Suggested Fix
+Restore connectivity for the agent knowledge service, then rerun the scheduled promotion.
+
+### Metadata
+- Reproducible: unknown
+- Related Files: none <!-- project: github.com/duaneleitch/openclaw-workspace -->
+
+---
