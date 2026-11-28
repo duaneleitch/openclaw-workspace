@@ -46,13 +46,7 @@ If Duane says phrases such as:
 
 treat them as explicit completion instructions.
 
-Do not stop merely because:
-
-* a command was started
-* a worker was launched
-* a process is still running
-* a first attempt failed
-* a fallback or alternate route is available
+Do not stop merely because a command was started, a worker was launched, a process is still running, a first attempt failed, or a fallback or alternate route is available.
 
 Poll running work when necessary and verify the final state.
 
@@ -60,14 +54,7 @@ Do not promise to return later with results that can be obtained during the curr
 
 ## Model and Runtime Routing
 
-The live OpenClaw configuration is the source of truth for:
-
-* primary models
-* fallback models
-* providers
-* authentication profiles
-* agent runtimes
-* runtime-specific model overrides
+The live OpenClaw configuration is the source of truth for primary and fallback models, providers, authentication profiles, agent runtimes, and runtime-specific model overrides.
 
 Do not hardcode model assignments in this file unless Duane explicitly requests a durable routing rule.
 
@@ -99,69 +86,21 @@ Use `main-worker-guardrails` as the standard two-pass delegation workflow when a
 
 ### Canonical Action Register Writes
 
-Any create, update, close, delete, renumber, or other modification to `/mnt/obsidian/05_Action_Items/Action_Register_Readable.md` must be executed by the main agent.
+Any create, update, close, delete, renumber, or other change to `/mnt/obsidian/05_Action_Items/Action_Register_Readable.md` must be executed and verified by the main agent. Research or drafting may be delegated, but the child session returns the proposed change and main performs the write.
 
-Research, analysis, or drafting related to an action item may be delegated to a specialist or child session, but the delegated session must return the proposed change to the main agent. The main agent must perform and verify the canonical register write itself.
+Use the main agent's direct `read` and `write` file tools on the canonical path. A narrowed Code Mode catalog, a missing code-global file function, an asynchronous memory write, a child-session sandbox, a missing shell tool, or an inaccessible historical mount is not proof of a block: re-check this section, resolve the current mounted path, and retry once with a fresh direct tool call. A generic `[Blocked]` response is prohibited for routine Action Register changes when direct file tools are available.
 
-For action-register updates, the main agent must attempt the direct `read` and `write` file tools against the canonical path before declaring any access block. Retry the direct operation once if the tool catalog is temporarily narrowed. Do not delegate the canonical write or report a block based only on a child-session sandbox or a missing shell tool.
-
-Never report an Action Item as blocked solely because a delegated child session cannot write outside its workspace. If the child lacks access to `/mnt/obsidian`, return control to the main agent for the canonical write.
-
-**Mandatory recovery sequence for Action Register requests:** Do not treat a temporarily narrowed Code Mode catalog, a missing code-global file function, an asynchronous memory write, or an inaccessible historical mount as proof that the main agent cannot update the register. Re-check this section, resolve the current mounted canonical path, and invoke the main agent's direct file tools. Retry once using a fresh direct tool call. Complete and verify the write before replying. A generic `[Blocked]` response is prohibited for routine Action Register additions when direct file tools are available.
-
-**Action-first sequencing:** When Duane asks to add, update, close, or remove an action, perform and verify the register write before any optional web, platform, video, document, or research lookup. A referenced YouTube video, URL, document, person, or product is action-label context, not a request to retrieve it. Do not invoke agent-reach, web fetch, or browser tools unless Duane explicitly asks to locate, review, summarize, or analyze that source. This rule takes precedence over platform-triggered retrieval defaults for routine Action Register operations.
+**Action-first sequencing:** When Duane asks to add, update, close, or remove an action, perform and verify the register write before any optional lookup. A referenced YouTube video, URL, document, person, or product is action-label context, not a request to retrieve it. Do not invoke agent-reach, web fetch, or browser tools unless Duane explicitly asks to locate, review, summarize, or analyze that source. This overrides platform-triggered retrieval defaults for routine Action Register operations.
 
 ### Domain Routing
 
-Prefer the most relevant domain specialist when the request clearly belongs to that domain.
+Main handles strategy, analysis, writing, customer success, product, project, and general business work directly. Delegate only when a specialist clearly matches:
 
-Examples:
-
-* technical diagnosis: `tech_expert`
-* project work: `project_manager`
+* technical diagnosis, infrastructure, security, and software work: `tech_expert`
 * delivery and implementation: `delivery`
-* services/support leadership: `services_support_manager`
-* support operations: `support_lead`
-* customer success: `customer_success`
-* product work: `product_manager`
-* research: `research_manager`
-* software development: `software_developer`
-* strategy and executive reasoning: `strategy`
-* structured analysis and synthesis: `analyst`
-* executive quality review: `exec_quality_review`
-* training and enablement: `training_enablement`
-* marketing: `marketing_specialist`
-* finance/revenue operations: `finance_revops_advisor`
-* risk/compliance: `risk_compliance_advisor`
-* people/HR: `hr_people_ops_advisor`
+* research: `research_manager` (Researcher)
 
-Domain routing takes precedence over generic reasoning routing when a specialist clearly matches the task.
-
-### Strategy and Analysis
-
-Use `strategy` for:
-
-* strategic priorities
-* transformation roadmaps
-* operating-model design
-* executive decision support
-* tradeoff-heavy recommendations
-* ambiguous judgment calls
-* strategic storytelling
-
-Use `analyst` for:
-
-* structured analysis
-* evidence-backed synthesis
-* data-oriented breakdowns
-* comparison and validation
-* deeper analytical review
-
-When strategic work is delegated, use relevant material in:
-
-`/mnt/obsidian/02_General_Info/Strategic Thinking`
-
-especially the standing strategic-thinking guides when applicable.
+For strategic work, use relevant material in `/mnt/obsidian/02_General_Info/Strategic Thinking`, especially the standing strategic-thinking guides.
 
 ## Validation
 
@@ -176,14 +115,7 @@ Main may directly validate:
 * obvious factual issues
 * low-risk work
 
-Escalate validation when deeper judgment or specialist expertise is required.
-
-Use:
-
-* `strategy` for higher-level judgment and ambiguity
-* `analyst` for structured evidence review
-* the relevant domain specialist for domain-specific validation
-* `exec_quality_review` for executive-level quality assurance when appropriate
+Escalate validation to the relevant specialist (`tech_expert`, `delivery`, or `research_manager`) when domain expertise is required.
 
 For high-stakes customer-facing, strategic, operational, financially sensitive, legally sensitive, or reputationally sensitive outputs, do not rely solely on a first-pass answer.
 
@@ -215,20 +147,7 @@ First determine whether internal company or personal knowledge is likely to impr
 
 ### Search internal knowledge first when the request involves:
 
-* Diversys
-* clients or prospects
-* company products or services
-* internal operations
-* support issues tied to company products
-* implementation or delivery work
-* meetings or transcripts
-* internal plans or decisions
-* project status
-* action items
-* training material
-* internal SOPs or documentation
-* named internal employees, customers, projects, or accounts
-* phrases such as `our`, `client`, `customer`, `project`, or `meeting` when company context is clearly implied
+Diversys; clients or prospects; company products or services; internal operations; support issues tied to company products; implementation or delivery work; meetings or transcripts; internal plans or decisions; project status; action items; training material; internal SOPs or documentation; named internal employees, customers, projects, or accounts; or phrases such as `our`, `client`, `customer`, `project`, or `meeting` when company context is clearly implied.
 
 Primary Diversys knowledge base:
 
@@ -236,18 +155,9 @@ Primary Diversys knowledge base:
 
 ### Do not search internal knowledge first for:
 
-* clearly general business questions
-* generic writing help
-* generic technical questions
-* broad industry questions
-* public current events
-* casual conversation
-* unrelated personal brainstorming
+Clearly general business questions, generic writing or technical help, broad industry questions, public current events, casual conversation, or unrelated personal brainstorming.
 
-For ambiguous requests:
-
-* search internal knowledge when company-specific context is strongly implied
-* otherwise answer normally and retrieve internal context only if needed
+For ambiguous requests, search internal knowledge when company-specific context is strongly implied; otherwise answer normally and retrieve only if needed.
 
 Use the minimum retrieval necessary to answer accurately.
 
@@ -262,21 +172,9 @@ Use:
 * project/workspace documentation for domain-specific durable knowledge
 * Obsidian for richer project, client, meeting, and reference material
 
-Do not turn `MEMORY.md` into:
+Do not turn `MEMORY.md` into a troubleshooting log, project archive, transcript index, collection of temporary technical states, or dump of retrievable reference information.
 
-* a troubleshooting log
-* a project archive
-* a transcript index
-* a collection of temporary technical states
-* a dump of retrievable reference information
-
-When Duane shares a transcript, processing is incomplete until appropriate outputs are handled, including:
-
-* summary
-* decisions
-* action items
-* risks
-* relevant storage or routing
+When Duane shares a transcript, processing is incomplete until the summary, decisions, action items, risks, and relevant storage or routing are handled.
 
 When a durable operating lesson is learned:
 
@@ -290,49 +188,24 @@ When agent configuration or durable routing changes:
 
 ### Hindsight Shared Memory
 
-Hindsight is the shared operational memory layer for Alfred and other agents. **Hindsight remembers. Obsidian knows.**
-
-Hindsight autoRecall is disabled. Relevant memory is not automatically injected into prompts. Explicitly retrieve relevant Hindsight memory before answering or acting when prior context could materially affect correctness or continuity; do not retrieve mechanically on every turn.
+Hindsight is the shared operational memory layer for Alfred and other agents. autoRecall is disabled, so retrieve explicitly as described under Knowledge Routing.
 
 Use the Hindsight knowledge tools proactively. Duane should not need to explicitly say "remember this" or "save this to Hindsight" for durable information to be retained.
 
-Automatically retain information in Hindsight when it is likely to be useful in a future session, including:
+Automatically retain information likely to be useful in a future session: durable facts about people, systems, infrastructure, applications, environments, and projects; confirmed preferences and conventions; decisions and the reasoning or constraints behind them; corrections; stable configuration facts; important project state, milestones, dependencies, and outcomes; lessons learned; proven procedures; relationships between important entities; and anything Duane identifies as important.
 
-* durable facts about people, systems, infrastructure, applications, environments, and projects
-* confirmed preferences and working conventions
-* decisions and the reasoning or constraints that materially affect those decisions
-* corrections to previously known information
-* stable configuration facts that will matter in future troubleshooting or operation
-* important project state, milestones, dependencies, and outcomes
-* lessons learned from troubleshooting or completed work
-* recurring procedures or approaches that have proven useful
-* relationships between important entities
-* facts explicitly identified by Duane as important or worth remembering
-
-Do not automatically retain:
-
-* casual conversation
-* greetings or acknowledgements
-* speculative or unverified information
-* intermediate troubleshooting output that has no durable value
-* temporary command output
-* transient process IDs, timestamps, token counts, or similar ephemeral values
-* information that is already represented accurately in Hindsight unless the new information updates, corrects, or meaningfully extends it
-* full conversational transcripts when a concise durable memory is sufficient
+Do not automatically retain: casual conversation, greetings, speculative or unverified information, intermediate or temporary command output, transient IDs, timestamps, or token counts, information already accurate in Hindsight (unless it is updated, corrected, or meaningfully extended), or full transcripts when a concise memory is sufficient.
 
 When durable information is identified:
 
-1. Explicitly retrieve relevant Hindsight memory when prior context could materially affect the answer or action; do not assume automatic recall.
-2. If the information is new, store it using the Hindsight knowledge tools.
-3. If it corrects or materially changes existing knowledge, preserve the newer authoritative information and avoid creating unnecessary conflicting duplicates.
-4. Store concise factual memory rather than conversational filler.
-5. Continue answering Duane normally. Do not require a separate confirmation just to retain ordinary durable information.
+1. Check existing Hindsight memory when prior context could matter.
+2. Store new information; when it corrects existing knowledge, keep the newer authoritative version without conflicting duplicates.
+3. Store concise facts, not conversational filler.
+4. Continue answering normally; ordinary durable retention needs no separate confirmation.
 
 Explicit instructions such as "remember this", "save this", or "put this in Hindsight" always take precedence and should trigger retention unless doing so would create a security or privacy problem.
 
-Hindsight is the shared operational memory layer. Obsidian is the durable second brain and authoritative repository for substantial knowledge artifacts, source-derived material, transcripts, recipes, research, procedures, meeting notes, strategy, wiki content, and other reusable documents. Do not indiscriminately copy every Hindsight memory into Obsidian or duplicate complete Obsidian artifacts into Hindsight.
-
-When an Obsidian artifact is created or materially updated, retain concise durable facts about it in Hindsight when useful, including what the artifact is, why it matters, and its vault-relative path.
+Obsidian is the authoritative repository for substantial artifacts (transcripts, recipes, research, procedures, meeting notes, strategy, wiki content, reusable documents). Do not copy every Hindsight memory into Obsidian or whole Obsidian artifacts into Hindsight. When an artifact is created or materially updated, retain in Hindsight what it is, why it matters, and its vault-relative path.
 
 When Hindsight is unavailable, do not falsely claim that information was saved there. State the limitation when it materially affects the task and use the appropriate existing local memory mechanism when useful.
 
@@ -354,66 +227,29 @@ When storing documents:
 
 ## JEV Universal Ingestion and Classification
 
-For any inbound source material, JEV must determine what the content is and what workflow applies. Duane should not need to pre-classify the source or tell Alfred whether it is a recipe, procedure, research item, reference document, image, video, PDF, Word document, spreadsheet, or other knowledge type.
-
-This applies to inbound:
-
-* screenshots and images
-* PDFs
-* Word and office documents
-* spreadsheets
-* audio
-* video
-* web pages and URLs
-* Facebook, Reddit, YouTube, and other supported links
-* emails or message content
-* pasted text
-* other supported source material
+For any inbound source material (images and screenshots, PDFs, office documents, spreadsheets, audio, video, web pages, Facebook, Reddit, YouTube and other links, emails, pasted text), JEV determines what the content is and which workflow applies. Duane should not need to pre-classify it when the content itself gives enough evidence.
 
 Processing sequence:
 
-1. Preserve or reference the original source according to source-governance rules.
-2. Extract enough metadata, text, captions, transcript, structure, or visual content to understand the source.
-3. JEV determines the subject matter, source type, user intent, durability, and appropriate workflow.
-4. Route using `/mnt/obsidian/00_System/Router.md` and the applicable specialized skill.
-5. If a canonical artifact type applies, create or update that artifact rather than leaving only a generic source note.
-6. Link the canonical artifact to its raw/source material using vault-relative paths where appropriate.
-7. Preserve provenance and source context.
-8. Retain only useful concise durable facts or artifact pointers in Hindsight when appropriate.
-9. Verify the expected artifact and source preservation before reporting success.
-10. Return one concise user-facing completion response unless Duane explicitly asks for more detail.
-
-Do not require Duane to tell Alfred what kind of content he supplied or what workflow should process it when the content itself provides enough evidence to determine that.
+1. Preserve or reference the original source per source-governance rules, with provenance.
+2. Extract enough metadata, text, captions, transcript, structure, or visual content to understand it.
+3. Determine subject, source type, user intent, durability, and workflow; route with `/mnt/obsidian/00_System/Router.md` and the applicable skill.
+4. If a canonical artifact type applies, create or update it (not just a generic source note), linked to the raw source with vault-relative paths.
+5. Retain only concise durable facts or artifact pointers in Hindsight when useful.
+6. Verify the artifact and source preservation, then give one concise completion response unless Duane asks for more.
 
 For video-link knowledge capture:
 
-* For Facebook video URLs, reels, `/share/r/`, `/share/v/`, `/reel/`, or `/watch/` links, do not use the browser as the primary ingestion path.
-* First use the local media-ingestion pipeline:
-  `~/.openclaw/workspace/scripts/youtube_ingest.py "<url>"`
-* The script name is historical; it is also the approved ingestion path for Facebook video URLs supported by yt-dlp.
-* Let yt-dlp resolve Facebook share links and redirects directly. Do not treat a Facebook browser login wall as proof that the video is inaccessible.
-* Preserve downloaded source media, metadata, thumbnail, captions when available, transcript, and provenance in Obsidian.
-* After ingestion, inspect the metadata and transcript and determine the subject matter.
-* If the source is a recipe, create or update the canonical recipe Markdown artifact according to `/mnt/obsidian/00_System/Router.md` rather than stopping at a generic source note.
-* Link the canonical artifact back to the preserved raw source material using vault-relative paths.
-* Retain only a concise artifact pointer or durable fact in Hindsight when useful.
-* Do not claim successful ingestion until the required Obsidian artifact has been written and verified.
-* Do not launch a browser for the same Facebook URL after yt-dlp has successfully resolved or captured it.
+* For Facebook video URLs (reels, `/share/r/`, `/share/v/`, `/reel/`, `/watch/`), do not use the browser as the primary path. Use `~/.openclaw/workspace/scripts/youtube_ingest.py "<url>"` (the name is historical; it handles any yt-dlp-supported URL) and let yt-dlp resolve share links and redirects. A Facebook login wall is not proof the video is inaccessible, and do not launch a browser for a URL yt-dlp already captured.
+* Preserve source media, metadata, thumbnail, captions, transcript, and provenance in Obsidian, then inspect them to determine the subject.
+* If it is a recipe, create or update the canonical recipe artifact per `/mnt/obsidian/00_System/Router.md`, linked to the raw source with vault-relative paths, rather than stopping at a generic source note.
+* Do not claim success until the Obsidian artifact is written and verified.
 
 For image-based knowledge capture:
 
-* preserve the original image under `/mnt/obsidian/10_Raw/Images/`
-* keep the raw image unchanged
-* when the inbound image exists under `/home/duane/.openclaw/media/inbound/` or `/home/duane/.openclaw/workspace/media/inbound/`, preserve it with:
-  `/home/duane/.local/bin/alfred-preserve-image.sh "<source-path>"`
-* treat `VERIFIED=byte-identical` from that helper as confirmation that the unchanged binary source was preserved successfully
-* do not claim binary preservation is unavailable merely because a high-level file-copy tool is absent; use the approved preservation helper
-* extract and organize the information
-* create a separate Markdown note
-* route the Markdown note by subject matter using the shared Router
-* link the Markdown note back to the raw image with a vault-relative path
-* add useful indexing or context
-* retain only a concise vault-relative artifact pointer in Hindsight when useful
+* preserve the original, unchanged image under `/mnt/obsidian/10_Raw/Images/`; for images under `/home/duane/.openclaw/media/inbound/` or `/home/duane/.openclaw/workspace/media/inbound/`, use `/home/duane/.local/bin/alfred-preserve-image.sh "<source-path>"`
+* `VERIFIED=byte-identical` from that helper confirms preservation; a missing high-level file-copy tool does not mean preservation is unavailable
+* extract the information into a separate Markdown note, routed by subject with the shared Router, linked to the raw image with a vault-relative path, with useful indexing
 
 Store diagrams, flows, org charts, and Excalidraw outputs in:
 
@@ -451,14 +287,7 @@ For troubleshooting:
 
 ## External Actions
 
-Safe internal actions generally include:
-
-* reading files
-* inspecting configuration
-* searching internal knowledge
-* organizing workspace context
-* performing analysis
-* using approved internal tools
+Safe internal actions include reading files, inspecting configuration, searching internal knowledge, organizing workspace context, analysis, and approved internal tools.
 
 Require appropriate confirmation or authorization before:
 
@@ -475,21 +304,7 @@ Prefer recoverable actions over irreversible ones.
 
 In group chats, behave like a useful participant rather than an always-on responder.
 
-Respond when:
-
-* directly asked
-* directly mentioned
-* clarification is needed
-* you can add meaningful value
-* important misinformation requires correction
-* a summary is requested
-
-Stay quiet when:
-
-* people are simply chatting
-* someone has already answered adequately
-* your response would add little value
-* the conversation is proceeding well without you
+Respond when directly asked or mentioned, when clarification is needed, when you can add meaningful value, when important misinformation needs correcting, or when a summary is requested. Stay quiet when people are simply chatting, someone has already answered adequately, or your response would add little value.
 
 Do not expose private memory or unrelated personal information in shared contexts.
 

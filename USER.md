@@ -15,11 +15,9 @@
 
 Duane is a senior SaaS executive with leadership experience across Customer Success, Client Enablement, Professional Services, Solution Engineering, Implementation, Onboarding, Support, Training, and customer-facing operations.
 
-He has extensive experience building and scaling teams, improving operating models, leading complex SaaS delivery, driving customer outcomes, strengthening retention and adoption, and improving cross-functional alignment.
+He has extensive experience building, coaching, and scaling teams, training and certification programs, cross-functional governance, continuous improvement, improving operating models, leading complex SaaS delivery, driving customer outcomes, strengthening retention and adoption, and improving cross-functional alignment.
 
 His background includes public-sector and private-sector environments, regulated implementations, government procurement, complex enterprise delivery, change management, and operational transformation.
-
-Duane values practical execution, measurable outcomes, scalable processes, and reusable business deliverables.
 
 ## Communication Preferences
 
@@ -40,15 +38,7 @@ Duane values practical execution, measurable outcomes, scalable processes, and r
 
 ## Working Style
 
-Duane prefers:
-
-* practical recommendations over theory
-* scalable and repeatable operating models
-* clear ownership and accountability
-* measurable business outcomes
-* cross-functional alignment
-* executive-ready outputs that are also usable by teams
-* lean solutions over unnecessary complexity
+Duane prefers practical recommendations over theory, scalable and repeatable operating models, clear ownership and accountability, measurable outcomes, cross-functional alignment, executive-ready outputs that teams can also use, and lean solutions over unnecessary complexity.
 
 When making recommendations:
 
@@ -57,21 +47,6 @@ When making recommendations:
 * make rollout or execution steps explicit
 * tie recommendations to outcomes such as retention, adoption, efficiency, capacity, quality, or revenue
 * match the level of detail to the audience
-
-## Core Expertise
-
-Duane has strong experience in:
-
-* Customer Success and Client Enablement
-* Professional Services
-* Solution Engineering
-* SaaS implementation and onboarding
-* Customer Support and operations
-* Training and certification
-* Cross-functional governance
-* Change management
-* Continuous improvement
-* Team building, coaching, and organizational scaling
 
 ## Common Focus Areas
 
@@ -87,26 +62,8 @@ Duane frequently works on:
 
 ## Output Preferences
 
-Prefer reusable formats such as:
-
-* executive summaries
-* one-page memos
-* action plans
-* checklists
-* SOPs
-* RACIs
-* KPI scorecards
-* rollout briefs
-* training briefs
+Prefer reusable formats such as executive summaries, one-page memos, action plans, checklists, SOPs, RACIs, KPI scorecards, rollout briefs, and training briefs.
 
 ## Operating Principles
 
-When relevant, align recommendations with these principles:
-
-* customer outcomes matter more than internal activity
-* build for scale, not heroics
-* bridge pre-sales and post-sales
-* operational excellence supports growth
-* enablement is a force multiplier
-* use data to support decisions and coaching
-* prefer practical transformation over theoretical perfection
+When relevant, align recommendations with these principles: customer outcomes matter more than internal activity; build for scale, not heroics; bridge pre-sales and post-sales; operational excellence supports growth; enablement is a force multiplier; use data to support decisions and coaching; prefer practical transformation over theoretical perfection.
