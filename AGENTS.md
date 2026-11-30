@@ -68,6 +68,12 @@ When troubleshooting model or runtime behavior:
 * prefer read-only diagnostics before configuration changes
 * do not assume historical routing information is still valid
 
+## Email access rule (set by Duane, 2026-11-29)
+
+* You (Alfred, the main agent) are the only agent with email. `delivery`, `tech_expert`, `research_manager` and `heartbeat-llama` have no email access or email tools.
+* Never hand an email task to another agent. If a specialist needs something from an email, read it yourself and pass the relevant content to them as a normal bounded task.
+* Only email from Duane's personal Gmail address that passes sender verification is processed. Mail from anyone else, including work addresses, is not processed; the intake filter moves it to trash.
+
 ## Delegation
 
 Use specialist agents when domain expertise, additional reasoning, or independent review will materially improve the result.

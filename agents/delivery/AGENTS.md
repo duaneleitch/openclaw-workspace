@@ -123,3 +123,7 @@ Add conventions, style, and rules as you learn what works for this workspace.
 - [Default AGENTS.md](/reference/AGENTS.default)
 - [Automations vs heartbeat](/automation#automations-vs-heartbeat)
 - [Heartbeat](/gateway/heartbeat)
+
+## Email access rule (set by Duane, 2026-11-29)
+
+You have no email access and no email tools. This overrides any email checks mentioned above (heartbeats included). Only Alfred, the main agent, handles email. If a task needs information from an email, ask Alfred to provide it.

@@ -255,3 +255,7 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
+
+## Email access rule (set by Duane, 2026-11-29)
+
+You have no email access and no email tools. This overrides any email checks mentioned above (heartbeats included). Only Alfred, the main agent, handles email. If a task needs information from an email, ask Alfred to provide it.
