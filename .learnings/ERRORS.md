@@ -2,6 +2,34 @@
 
 ---
 
+## [ERR-20261207-001] hindsight_reflect_tool_selection_failure
+
+**Logged**: 2026-12-07T03:00:00Z
+**Priority**: medium
+**Status**: pending
+**Area**: infra
+
+### Summary
+The Hindsight memory-reflection endpoint could not perform a scheduled short-term-memory promotion because its configured Ollama model emitted no required tool call.
+
+### Error
+```
+Reflect requires a tool-calling model, but ollama/qwen3:8b produced no usable tool call during initial tool selection.
+```
+
+### Context
+- Operation: `agent_knowledge_reflect` for the Memory Dreaming Promotion cron.
+- The endpoint requested the `search_mental_models` tool but stopped without calling it.
+
+### Suggested Fix
+Configure the Hindsight reflection worker with a reliably tool-calling model, or provide a non-tool-calling fallback for scheduled promotion.
+
+### Metadata
+- Reproducible: unknown
+- Related Files: Hindsight/OpenClaw memory integration configuration
+
+---
+
 ## [ERR-20260929-005] main_codex_execution_budget_timeout
 
 **Logged**: 2026-09-29T14:00:00Z
