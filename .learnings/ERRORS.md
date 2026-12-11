@@ -586,3 +586,32 @@ Restore connectivity for the agent knowledge service, then rerun the scheduled p
 - Related Files: none <!-- project: github.com/duaneleitch/openclaw-workspace -->
 
 ---
+
+## [ERR-20261210-001] hindsight_reflect_timeout
+
+**Logged**: 2026-12-10T03:00:00Z
+**Priority**: low
+**Status**: pending
+**Area**: infra
+
+### Summary
+Hindsight reflection timed out during the scheduled Memory Dreaming Promotion.
+
+### Error
+```
+Reflect operation timed out after 300 seconds. Consider reducing the budget or simplifying the query.
+```
+
+### Context
+- Operation: `agent_knowledge_reflect` with a bounded promotion-candidate query and mid budget.
+- The separate recall check completed and returned only pre-existing memory-system policies; no candidate was promoted.
+
+### Suggested Fix
+Use a lower-budget reflection query or investigate the Hindsight reflection worker timeout.
+
+### Metadata
+- Reproducible: unknown
+- Related Files: Hindsight/OpenClaw memory integration configuration
+- See Also: ERR-20261207-001
+
+---
